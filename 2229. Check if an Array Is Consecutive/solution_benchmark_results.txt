@@ -1,0 +1,40 @@
+goos: linux
+goarch: amd64
+pkg: example.com/hicham
+cpu: Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz
+
+
+
+BenchmarkIsConsecutiveMap/n=10-4         	 1703370	       836.8 ns/op	     328 B/op	       3 allocs/op
+BenchmarkIsConsecutiveMap/n=1000-4       	    8438	    120603 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkIsConsecutiveMap/n=100000-4     	      91	  11553196 ns/op	 4729349 B/op	     530 allocs/op
+BenchmarkIsConsecutiveMap/n=1000000-4    	       5	 236453134 ns/op	75437214 B/op	    8189 allocs/op
+
+BenchmarkIsConsecutiveArray/n=10-4       	39692290	        37.85 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIsConsecutiveArray/n=1000-4     	  383006	      2937 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkIsConsecutiveArray/n=100000-4   	    4276	    274925 ns/op	  106497 B/op	       1 allocs/op
+BenchmarkIsConsecutiveArray/n=1000000-4  	     169	   6122716 ns/op	 1007616 B/op	       1 allocs/op
+
+BenchmarkIsDuplicatedMap/n=10-4          	 1409950	       838.1 ns/op	     328 B/op	       3 allocs/op
+BenchmarkIsDuplicatedMap/n=1000-4        	    9608	    158150 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkIsDuplicatedMap/n=100000-4      	      91	  15251693 ns/op	 4729349 B/op	     530 allocs/op
+BenchmarkIsDuplicatedMap/n=1000000-4     	       4	 352497519 ns/op	75536920 B/op	    8200 allocs/op
+
+BenchmarkIsDuplicatedArray/n=10-4        	33640404	        39.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkIsDuplicatedArray/n=1000-4      	  319616	      3552 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkIsDuplicatedArray/n=100000-4    	    2028	    509600 ns/op	  106496 B/op	       1 allocs/op
+BenchmarkIsDuplicatedArray/n=1000000-4   	     171	   7430343 ns/op	 1007616 B/op	       1 allocs/op
+
+
+PASS
+ok  	example.com/hicham	29.399s
+
+
+----------------------------------
+=> these results show that the "Array" solution is better than the "Map" solution, even tho the "Map" one only does a single iteration 
+   compared to the 2 iteration in the "Array" one. 
+   This happen cause the constant-factors when mapping are significantly more and bigger than when direct-indexing. using the map 
+   whould cause you to re-alocate and hash each step of the loop, using a fixed-sized array would alocate a known size on the heap
+   only once at the start and direct indexing (with the values of nums shofted to be 0-indexed) avoid hashing.
+
+   proving once again that computers are some sons-of-guns.
