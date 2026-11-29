@@ -2,8 +2,15 @@ package main
 
 import "testing"
 
+func TestIsConsecutiveMap(t *testing.T) {
+	wrapperTest(isConsecutiveMap, t)
+}
 
-func TestIsConsecutive(t *testing.T) {
+func TestIsConsecutiveArray(t *testing.T) {
+	wrapperTest(isConsecutiveArray, t)
+}
+
+func wrapperTest(funcName func([]int) bool, t *testing.T) {
 	tests := []struct {
 		name string
 		nums []int
@@ -48,9 +55,12 @@ func TestIsConsecutive(t *testing.T) {
 
 
 	for _, test := range tests {
-		got := isConsecutive(test.nums)
-		if got != test.want {
-			t.Errorf("%q Failed -- got: %v -> want: %v", test.name, got, test.want)
-		}
+		t.Run(test.name, func(t *testing.T) {
+			got := funcName(test.nums)
+
+			if got != test.want {
+				t.Errorf("%q: Failed -- want: %v -> got: %v", test.name, test.want, got)
+			}
+		})
 	}
 }
